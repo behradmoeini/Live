@@ -1,3 +1,3 @@
 # What people read before and after an update. One to five short, plain lines. Rewrite for every update.
-Fixed a problem where some LiveXTV streams showed a black screen
-Streams should start playing more reliably
+Fixed LiveXTV channels that sometimes showed a black screen
+Live streams should start playing more reliably
