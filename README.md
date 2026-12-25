@@ -10,8 +10,8 @@ The source and the built APKs stay in this repository.
 | `app/src/main/assets/channels.json` | Bundled snapshot of LiveXTV streams (used on first launch / offline) |
 | `Channels.kt` | Loads streams from the LiveXTV API (`https://api.ppv.st/api/streams`), same source as livextv.pro, and caches them |
 | `BrowseActivity.kt` | Rows of streams by sport: favourites, last watched, then live categories. Hold OK (or press long) for a favourite |
-| `PlayerActivity.kt` | The player (Media3) for direct streams; embed streams open in the WebView player |
-| `WebPlayerActivity.kt` | Full-screen WebView player for LiveXTV embed streams |
+| `PlayerActivity.kt` | The one player for every channel: Media3 for direct streams, a WebView for LiveXTV embeds, with the same modern shell (banner, floating controls, channel list, favourites, sleep timer, retry, picture-in-picture) |
+| `Embed.kt` | Embed source ordering, ad/navigation blocking and the injected WebView script that starts and keeps embed playback going |
 | `SettingsActivity.kt` | Settings: check for updates, what's new, pictures on/off, clear recently watched |
 | `Thumbs.kt` | A recent picture of each stream (poster image or a frame of the stream) |
 | `Updater.kt` | Self-update from this repository's releases, and "What's new" once after an update |

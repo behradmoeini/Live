@@ -2,6 +2,7 @@ package app.live.tv
 
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -60,5 +61,41 @@ class LiveTest {
         assertEquals(50, Ui.target(100, 500, 50, 250, 2000))
         assertEquals(300, Ui.target(100, 500, 600, 800, 2000))
         assertEquals(1500, Ui.target(1400, 500, 1900, 2100, 2000))
+    }
+
+    @Test
+    fun `hd sources are tried before sd fallbacks`() {
+        val urls = listOf(
+            "https://streamer.st/embed/a_540p",
+            "https://streamer.st/embed/a",
+            "https://streamer.st/embed/a-2"
+        )
+        assertEquals(
+            listOf(
+                "https://streamer.st/embed/a",
+                "https://streamer.st/embed/a-2",
+                "https://streamer.st/embed/a_540p"
+            ),
+            Embed.order(urls)
+        )
+        assertEquals(
+            listOf("https://streamer.st/embed/a", "https://streamer.st/embed/a_540p"),
+            Embed.order(listOf("https://streamer.st/embed/a", "https://streamer.st/embed/a_540p"))
+        )
+    }
+
+    @Test
+    fun `embed pages block adverts and stay on their own site`() {
+        assertTrue(Embed.isEmbed("https://streamer.st/embed/nfl-network"))
+        assertFalse(Embed.isEmbed("https://cdn.example/stream/index.m3u8?token=1"))
+        assertTrue(Embed.blocked("https://adexchangeclear.com/ad.js"))
+        assertTrue(Embed.blocked("https://wpnxiswpuyrfn.icu/script.js"))
+        assertFalse(Embed.blocked("https://streamer.st/embed/nfl-network"))
+        assertFalse(Embed.blocked("https://netanyahu.indianservers.st/secure/token/0/1/NFLN/index.m3u8"))
+        assertTrue(Embed.allowNav("https://streamer.st/embed/nfl-network"))
+        assertTrue(Embed.allowNav("https://livextv.pro/"))
+        assertFalse(Embed.allowNav("https://streamer.st.evil.example/embed/a"))
+        assertFalse(Embed.allowNav("https://ads.example.com/pop"))
+        assertFalse(Embed.allowNav("intent://evil"))
     }
 }

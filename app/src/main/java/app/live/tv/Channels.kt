@@ -26,6 +26,9 @@ class Channel(
 
 class Group(val name: String, val channels: List<Channel>)
 
+/** True when the channel is on the air now (a 24/7 channel or a programme in its time window). */
+fun Channel.isLiveNow(): Boolean = alwaysLive || about.contains("Live now") || about.contains("Live 24/7")
+
 /** LiveXTV streams, fetched from the same API the livextv.pro website uses. */
 object Channels {
     private const val RECENT_MAX = 12

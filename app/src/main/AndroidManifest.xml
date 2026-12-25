@@ -44,9 +44,6 @@
             android:supportsPictureInPicture="true"
             android:theme="@style/App.Player"
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|uiMode" />
-            <activity android:name=".WebPlayerActivity"
-                  android:exported="false"
-                  android:configChanges="orientation|screenSize|keyboardHidden"/>
-</application>
+    </application>
 
 </manifest>

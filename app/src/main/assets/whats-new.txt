@@ -1,3 +1,5 @@
 # What people read before and after an update. One to five short, plain lines. Rewrite for every update.
-Fixed LiveXTV channels that sometimes showed a black screen
-Live streams should start playing more reliably
+A fresh new look across the app
+Every channel now has the same player, with a modern channel list and controls
+Change channels with Up and Down, open the list with Left, and use favourites and the sleep timer
+Channels start faster, keep their sound, and recover by themselves when a channel stalls or the internet drops
