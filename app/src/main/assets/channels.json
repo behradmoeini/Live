@@ -1,31 +1,230 @@
-{ "groups": [
-  { "name": "Sport", "channels": [
-    {"id": "redbull", "name": "Red Bull TV", "about": "Bikes, surf, motorsport", "color": "#B3123A", "urls": ["https://freqsyndlin.redbull.com/644/vizio/hls/master/playlist.m3u8"]},
-    {"id": "realmadrid", "name": "Real Madrid TV", "about": "The football club’s channel", "color": "#4A3C8C", "urls": ["https://rmtv.akamaized.net/hls/live/2043154/rmtv-en-web/master.m3u8"]},
-    {"id": "morethansports", "name": "More Than Sports", "about": "Sport stories, in German", "color": "#0B6E6E", "urls": ["https://mts1.iptv-playoutcenter.de/mts/mts-web/playlist.m3u8"]},
-    {"id": "africa24sport", "name": "Africa 24 Sport", "about": "African sport, in French", "color": "#2F6B2F", "urls": ["https://africa24.vedge.infomaniak.com/livecast/ik:africa24sport/manifest.m3u8"]}
-  ] },
-  { "name": "News", "channels": [
-    {"id": "aje", "name": "Al Jazeera", "about": "World news in English", "color": "#A8640A", "urls": ["https://live-hls-web-aje-fa.thehlive.com/AJE/index.m3u8"]},
-    {"id": "dw", "name": "DW", "about": "Germany's world news in English", "color": "#0A4FA3", "urls": ["https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/master.m3u8"]},
-    {"id": "f24", "name": "France 24", "about": "World news in English", "color": "#0878A8", "urls": ["https://live.france24.com/hls/live/2037218-b/F24_EN_HI_HLS/master_2300.m3u8"]},
-    {"id": "abc", "name": "ABC News Live", "about": "News from the United States", "color": "#27348B", "urls": ["https://abcnews-livestreams.akamaized.net/out/v1/42a9b78d0a1f4b6599bbdfb1ae512bc4/abcn-live-01-cmaf-manifest/abcn-live-01-index.m3u8"]},
-    {"id": "cbs", "name": "CBS News 24/7", "about": "News from the United States", "color": "#1F5FBF", "urls": ["https://cbsn-us.cbsnstream.cbsnews.com/out/v1/55a8648e8f134e82a470f83d562deeca/master.m3u8"]},
-    {"id": "bloomberg", "name": "Bloomberg", "about": "Business and markets", "color": "#3B3F98", "urls": ["https://bloomberg.com/media-manifest/streams/us.m3u8", "https://bloomberg.com/media-manifest/streams/phoenix-us.m3u8"]},
-    {"id": "trtworld", "name": "TRT World", "about": "World news in English", "color": "#176B87", "urls": ["https://tv-trtworld.medya.trt.com.tr/master.m3u8"]},
-    {"id": "abcau", "name": "ABC Australia", "about": "News from Australia", "color": "#4B3FA0", "urls": ["https://abc-news-dmd-streams-1.akamaized.net/out/v1/701126012d044971b3fa89406a440133/index.m3u8"]},
-    {"id": "africanews", "name": "Africanews", "about": "News from across Africa", "color": "#8A5A0B", "urls": ["https://cdn-euronews.akamaized.net/live/eds/africanews-en/25049/index.m3u8"]}
-  ] },
-  { "name": "Culture", "channels": [
-    {"id": "nhk", "name": "NHK World", "about": "Japan: news, food, travel", "color": "#1C5D99", "urls": ["https://media-tyo.hls.nhkworld.jp/hls/w/live/master.m3u8"]},
-    {"id": "arirang", "name": "Arirang", "about": "Korea: news, music, culture", "color": "#94316B", "urls": ["https://amdlive-ch01-ctnd-com.akamaized.net/arirang_1ch/smil:arirang_1ch.smil/playlist.m3u8"]},
-    {"id": "bloombergoriginals", "name": "Bloomberg Originals", "about": "Documentaries", "color": "#5A3E9B", "urls": ["https://bloomberg.com/media-manifest/streams/qt.m3u8"]},
-    {"id": "trtmuzik", "name": "TRT Müzik", "about": "Turkish music", "color": "#7A2E8E", "urls": ["https://tv-trtmuzik.medya.trt.com.tr/master.m3u8"]}
-  ] },
-  { "name": "Other languages", "channels": [
-    {"id": "f24fr", "name": "France 24", "about": "Français", "color": "#0878A8", "urls": ["https://live.france24.com/hls/live/2037179-b/F24_FR_HI_HLS/master_2300.m3u8"]},
-    {"id": "24h", "name": "24 Horas", "about": "Español", "color": "#9A3412", "urls": ["https://rtvelivestream.rtve.es/rtvesec/24h/24h_main_dvr.m3u8", "https://ztnr.rtve.es/ztnr/1694255.m3u8"]},
-    {"id": "tagesschau", "name": "tagesschau24", "about": "Deutsch", "color": "#11457E", "urls": ["https://tagesschau.akamaized.net/hls/live/2020115/tagesschau/tagesschau_1/master.m3u8"]},
-    {"id": "aja", "name": "Al Jazeera", "about": "العربية", "color": "#A8640A", "urls": ["https://live-hls-web-aja.getaj.net/AJA/index.m3u8", "https://live-hls-web-aja-fa.thehlive.com/AJA/index.m3u8"]}
-  ] }
-] }
+{
+  "groups": [
+    {
+      "name": "Sport",
+      "channels": [
+        {
+          "id": "redbull",
+          "name": "Red Bull TV",
+          "about": "Bikes, surf, motorsport",
+          "color": "#B3123A",
+          "urls": [
+            "https://freqsyndlin.redbull.com/644/vizio/hls/master/playlist.m3u8"
+          ]
+        },
+        {
+          "id": "realmadrid",
+          "name": "Real Madrid TV",
+          "about": "The football club’s channel",
+          "color": "#4A3C8C",
+          "urls": [
+            "https://rmtv.akamaized.net/hls/live/2043154/rmtv-en-web/master.m3u8"
+          ]
+        },
+        {
+          "id": "morethansports",
+          "name": "More Than Sports",
+          "about": "Sport stories, in German",
+          "color": "#0B6E6E",
+          "urls": [
+            "https://mts1.iptv-playoutcenter.de/mts/mts-web/playlist.m3u8"
+          ]
+        },
+        {
+          "id": "africa24sport",
+          "name": "Africa 24 Sport",
+          "about": "African sport, in French",
+          "color": "#2F6B2F",
+          "urls": [
+            "https://africa24.vedge.infomaniak.com/livecast/ik:africa24sport/manifest.m3u8"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "News",
+      "channels": [
+        {
+          "id": "aje",
+          "name": "Al Jazeera",
+          "about": "World news in English",
+          "color": "#A8640A",
+          "urls": [
+            "https://live-hls-web-aje-fa.thehlive.com/AJE/index.m3u8"
+          ]
+        },
+        {
+          "id": "dw",
+          "name": "DW",
+          "about": "Germany's world news in English",
+          "color": "#0A4FA3",
+          "urls": [
+            "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/master.m3u8"
+          ]
+        },
+        {
+          "id": "f24",
+          "name": "France 24",
+          "about": "World news in English",
+          "color": "#0878A8",
+          "urls": [
+            "https://live.france24.com/hls/live/2037218-b/F24_EN_HI_HLS/master_2300.m3u8"
+          ]
+        },
+        {
+          "id": "abc",
+          "name": "ABC News Live",
+          "about": "News from the United States",
+          "color": "#27348B",
+          "urls": [
+            "https://abcnews-livestreams.akamaized.net/out/v1/42a9b78d0a1f4b6599bbdfb1ae512bc4/abcn-live-01-cmaf-manifest/abcn-live-01-index.m3u8"
+          ]
+        },
+        {
+          "id": "cbs",
+          "name": "CBS News 24/7",
+          "about": "News from the United States",
+          "color": "#1F5FBF",
+          "urls": [
+            "https://cbsn-us.cbsnstream.cbsnews.com/out/v1/55a8648e8f134e82a470f83d562deeca/master.m3u8"
+          ]
+        },
+        {
+          "id": "bloomberg",
+          "name": "Bloomberg",
+          "about": "Business and markets",
+          "color": "#3B3F98",
+          "urls": [
+            "https://bloomberg.com/media-manifest/streams/us.m3u8",
+            "https://bloomberg.com/media-manifest/streams/phoenix-us.m3u8"
+          ]
+        },
+        {
+          "id": "trtworld",
+          "name": "TRT World",
+          "about": "World news in English",
+          "color": "#176B87",
+          "urls": [
+            "https://tv-trtworld.medya.trt.com.tr/master.m3u8"
+          ]
+        },
+        {
+          "id": "abcau",
+          "name": "ABC Australia",
+          "about": "News from Australia",
+          "color": "#4B3FA0",
+          "urls": [
+            "https://abc-news-dmd-streams-1.akamaized.net/out/v1/701126012d044971b3fa89406a440133/index.m3u8"
+          ]
+        },
+        {
+          "id": "africanews",
+          "name": "Africanews",
+          "about": "News from across Africa",
+          "color": "#8A5A0B",
+          "urls": [
+            "https://cdn-euronews.akamaized.net/live/eds/africanews-en/25049/index.m3u8"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Culture",
+      "channels": [
+        {
+          "id": "nhk",
+          "name": "NHK World",
+          "about": "Japan: news, food, travel",
+          "color": "#1C5D99",
+          "urls": [
+            "https://media-tyo.hls.nhkworld.jp/hls/w/live/master.m3u8"
+          ]
+        },
+        {
+          "id": "arirang",
+          "name": "Arirang",
+          "about": "Korea: news, music, culture",
+          "color": "#94316B",
+          "urls": [
+            "https://amdlive-ch01-ctnd-com.akamaized.net/arirang_1ch/smil:arirang_1ch.smil/playlist.m3u8"
+          ]
+        },
+        {
+          "id": "bloombergoriginals",
+          "name": "Bloomberg Originals",
+          "about": "Documentaries",
+          "color": "#5A3E9B",
+          "urls": [
+            "https://bloomberg.com/media-manifest/streams/qt.m3u8"
+          ]
+        },
+        {
+          "id": "trtmuzik",
+          "name": "TRT Müzik",
+          "about": "Turkish music",
+          "color": "#7A2E8E",
+          "urls": [
+            "https://tv-trtmuzik.medya.trt.com.tr/master.m3u8"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Other languages",
+      "channels": [
+        {
+          "id": "f24fr",
+          "name": "France 24",
+          "about": "Français",
+          "color": "#0878A8",
+          "urls": [
+            "https://live.france24.com/hls/live/2037179-b/F24_FR_HI_HLS/master_2300.m3u8"
+          ]
+        },
+        {
+          "id": "24h",
+          "name": "24 Horas",
+          "about": "Español",
+          "color": "#9A3412",
+          "urls": [
+            "https://rtvelivestream.rtve.es/rtvesec/24h/24h_main_dvr.m3u8",
+            "https://ztnr.rtve.es/ztnr/1694255.m3u8"
+          ]
+        },
+        {
+          "id": "tagesschau",
+          "name": "tagesschau24",
+          "about": "Deutsch",
+          "color": "#11457E",
+          "urls": [
+            "https://tagesschau.akamaized.net/hls/live/2020115/tagesschau/tagesschau_1/master.m3u8"
+          ]
+        },
+        {
+          "id": "aja",
+          "name": "Al Jazeera",
+          "about": "العربية",
+          "color": "#A8640A",
+          "urls": [
+            "https://live-hls-web-aja.getaj.net/AJA/index.m3u8",
+            "https://live-hls-web-aja-fa.thehlive.com/AJA/index.m3u8"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "LiveXTV",
+      "channels": [
+        {
+          "id": "livextv-embed",
+          "name": "LiveXTV (embed)",
+          "about": "LiveXTV streamer embed – opened in WebView",
+          "color": "#1E4D8C",
+          "urls": [
+            "https://streamer.st/embed/nfl/REPLACE_ME"
+          ]
+        }
+      ]
+    }
+  ]
+}

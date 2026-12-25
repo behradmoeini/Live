@@ -180,6 +180,13 @@ class PlayerActivity : Activity() {
         waitingSince = 0
         val url = ch.urls[urlIdx]
         Log.i(TAG, "open ${ch.id} ${urlIdx + 1}/${ch.urls.size}")
+        if (!url.contains(".m3u8")) {
+            startActivity(android.content.Intent(this, WebPlayerActivity::class.java).apply {
+                putExtra("url", url)
+            })
+            finish()
+            return
+        }
         val http = DefaultHttpDataSource.Factory().setAllowCrossProtocolRedirects(false)
             .setConnectTimeoutMs(12_000).setReadTimeoutMs(15_000)
         val item = MediaItem.Builder().setUri(url).setMimeType(MimeTypes.APPLICATION_M3U8).build()
