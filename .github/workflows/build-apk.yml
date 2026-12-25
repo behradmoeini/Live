@@ -20,15 +20,33 @@ env:
   GH_TOKEN: ${{ github.token }}
 
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check the what's-new lines
+        run: .github/scripts/notes.sh check app/src/main/assets/whats-new.txt app
+
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: '17', cache: gradle }
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Unit tests
+        run: ./gradlew :app:testDebugUnitTest --console=plain
+
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
-      - name: Check the what's-new lines
-        run: .github/scripts/notes.sh check app/src/main/assets/whats-new.txt app
       - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: '17', cache: gradle }
+      - uses: gradle/actions/setup-gradle@v4
       - name: Signing key
         env:
           KEYSTORE: ${{ secrets.LIVE_KEYSTORE_BASE64 }}
@@ -38,14 +56,31 @@ jobs:
           if [ -z "$KEYSTORE" ]; then echo "::error::LIVE_KEYSTORE_BASE64 is not set"; exit 1; fi
           echo "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/release.jks"
           printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=live\nkeyPassword=%s\n' "$RUNNER_TEMP/release.jks" "$PASSWORD" "$PASSWORD" > keystore.properties
-      - name: Build
+      - name: Build APK
         env:
           LIVE_UPDATE_TOKEN: ${{ secrets.LIVE_UPDATE_TOKEN }}
         run: |
           if [ -z "$LIVE_UPDATE_TOKEN" ]; then echo "::warning::LIVE_UPDATE_TOKEN is not set, so this version cannot update itself"; fi
-          ./gradlew :app:testDebugUnitTest :app:assembleRelease -PliveBuild="$GITHUB_RUN_NUMBER" --console=plain
+          ./gradlew :app:assembleRelease -PliveBuild="$GITHUB_RUN_NUMBER" --console=plain
           cp app/build/outputs/apk/release/app-release.apk Live.apk
           "$(ls -d "$ANDROID_SDK_ROOT"/build-tools/* | sort -V | tail -1)/apksigner" verify --print-certs Live.apk | head -3
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Live-apk
+          path: Live.apk
+          retention-days: 1
+
+  release:
+    needs: [check, test, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Download APK
+        uses: actions/download-artifact@v4
+        with:
+          name: Live-apk
       - name: Publish
         run: |
           VN="1.0.$GITHUB_RUN_NUMBER"
