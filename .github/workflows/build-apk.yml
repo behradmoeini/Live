@@ -1,0 +1,53 @@
+name: Build & release
+
+# Every push to main becomes a new version in this private repository's releases.
+# The installed app finds it there by itself.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', '.gitignore']
+  workflow_dispatch:
+
+concurrency:
+  group: build-apk
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+  actions: read
+
+env:
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check the what's-new lines
+        run: .github/scripts/notes.sh check app/src/main/assets/whats-new.txt app
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: '17', cache: gradle }
+      - name: Signing key
+        env:
+          KEYSTORE: ${{ secrets.LIVE_KEYSTORE_BASE64 }}
+          PASSWORD: ${{ secrets.LIVE_KEYSTORE_PASSWORD }}
+        run: |
+          # Android installs an update only when it is signed with the same key
+          if [ -z "$KEYSTORE" ]; then echo "::error::LIVE_KEYSTORE_BASE64 is not set"; exit 1; fi
+          echo "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/release.jks"
+          printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=live\nkeyPassword=%s\n' "$RUNNER_TEMP/release.jks" "$PASSWORD" "$PASSWORD" > keystore.properties
+      - name: Build
+        env:
+          LIVE_UPDATE_TOKEN: ${{ secrets.LIVE_UPDATE_TOKEN }}
+        run: |
+          if [ -z "$LIVE_UPDATE_TOKEN" ]; then echo "::warning::LIVE_UPDATE_TOKEN is not set, so this version cannot update itself"; fi
+          ./gradlew :app:testDebugUnitTest :app:assembleRelease -PliveBuild="$GITHUB_RUN_NUMBER" --console=plain
+          cp app/build/outputs/apk/release/app-release.apk Live.apk
+          "$(ls -d "$ANDROID_SDK_ROOT"/build-tools/* | sort -V | tail -1)/apksigner" verify --print-certs Live.apk | head -3
+      - name: Publish
+        run: |
+          VN="1.0.$GITHUB_RUN_NUMBER"
+          .github/scripts/notes.sh json app/src/main/assets/whats-new.txt | jq -r '.[] | "- " + .' > notes.md
+          gh release create "v$VN" Live.apk --target "$GITHUB_SHA" --latest --title "Live $VN" --notes-file notes.md

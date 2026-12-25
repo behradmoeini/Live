@@ -3,21 +3,51 @@ plugins {
     id 'org.jetbrains.kotlin.android'
 }
 
+// Given by the build on GitHub. A build made by hand has number 0 and never looks for updates.
+def buildNumber = (findProperty('liveBuild') ?: '0') as int
+def updateToken = System.getenv('LIVE_UPDATE_TOKEN') ?: ''
+def updateApi = findProperty('liveUpdateApi') ?: 'https://api.github.com/repos/behradmoeini/Live'
+
+def signing = new Properties()
+def signingFile = rootProject.file('keystore.properties')
+if (signingFile.exists()) signingFile.withInputStream { signing.load(it) }
+
 android {
-    namespace 'com.example.livextv'
+    testOptions { unitTests.returnDefaultValues = true }
+    namespace 'app.live.tv'
     compileSdk 34
 
     defaultConfig {
-        applicationId "com.example.livextv"
+        applicationId "app.live.tv"
         minSdk 21
         targetSdk 34
-        versionCode 1
-        versionName "1.0"
+        versionCode 100 + buildNumber
+        versionName "1.0.${buildNumber}"
+        buildConfigField 'int', 'BUILD', "${buildNumber}"
+        buildConfigField 'String', 'UPDATE_API', "\"${updateApi}\""
+        buildConfigField 'String', 'UPDATE_TOKEN', "\"${updateToken}\""
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    signingConfigs {
+        if (signingFile.exists()) {
+            release {
+                storeFile file(signing['storeFile'])
+                storePassword signing['storePassword']
+                keyAlias signing['keyAlias']
+                keyPassword signing['keyPassword']
+            }
+        }
     }
 
     buildTypes {
         release {
-            minifyEnabled false
+            minifyEnabled true
+            shrinkResources true
+            if (signingFile.exists()) signingConfig signingConfigs.release
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'),
                           'proguard-rules.pro'
         }
@@ -34,5 +64,8 @@ android {
 }
 
 dependencies {
-    // No dependencies needed — pure Android SDK
+    implementation 'androidx.media3:media3-exoplayer:1.4.1'
+    implementation 'androidx.media3:media3-exoplayer-hls:1.4.1'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20240303'
 }
