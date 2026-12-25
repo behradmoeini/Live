@@ -100,6 +100,18 @@ object Thumbs {
     }
 
     private fun take(c: Context, ch: Channel): Bitmap? {
+        // For LiveXTV API streams we have a poster image URL; prefer it.
+        if (ch.poster.startsWith("http")) {
+            val data = bytes(URL(ch.poster))
+            val bmp = BitmapFactory.decodeByteArray(data, 0, data.size) ?: throw IOException("no image")
+            val small = if (bmp.width > WIDTH) Bitmap.createScaledBitmap(bmp, WIDTH, WIDTH * bmp.height / bmp.width, true) else bmp
+            val out = file(c, ch.id)
+            val tmp = File(out.path + ".tmp")
+            tmp.outputStream().use { small.compress(Bitmap.CompressFormat.JPEG, 82, it) }
+            tmp.renameTo(out)
+            return small
+        }
+        // Fallback for direct HLS URLs: grab a frame from the stream.
         val (base, text) = text(ch.urls.first())
         val piece = File(c.cacheDir, "piece")
         try {

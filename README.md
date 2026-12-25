@@ -7,16 +7,17 @@ The source and the built APKs stay in this repository.
 
 | File | Role |
 | --- | --- |
-| `app/src/main/assets/channels.json` | The channels: name, colour, stream addresses (the first, then spares) |
-| `BrowseActivity.kt` | Rows of channels: favourites, last watched, then the groups. Hold OK (or press long) for a favourite |
-| `PlayerActivity.kt` | The player (Media3): Up/Down or a swipe changes the channel, Left opens the list; spare streams, retries, sleep timer, picture-in-picture |
+| `app/src/main/assets/channels.json` | Bundled snapshot of LiveXTV streams (used on first launch / offline) |
+| `Channels.kt` | Loads streams from the LiveXTV API (`https://api.ppv.st/api/streams`), same source as livextv.pro, and caches them |
+| `BrowseActivity.kt` | Rows of streams by sport: favourites, last watched, then live categories. Hold OK (or press long) for a favourite |
+| `PlayerActivity.kt` | The player (Media3) for direct streams; embed streams open in the WebView player |
+| `WebPlayerActivity.kt` | Full-screen WebView player for LiveXTV embed streams |
 | `SettingsActivity.kt` | Settings: check for updates, what's new, pictures on/off, clear recently watched |
-| `Thumbs.kt` | A recent picture of each channel, one frame of its own stream |
+| `Thumbs.kt` | A recent picture of each stream (poster image or a frame of the stream) |
 | `Updater.kt` | Self-update from this repository's releases, and "What's new" once after an update |
 | `Ui.kt` | The look, shared with Hengam and Watch |
 
-Only channels their broadcaster offers free of charge belong in `channels.json`. Check every quality of a
-new address, not only the first playlist: many old addresses still answer but have no video behind them.
+The app reads its stream list from the same LiveXTV API that powers livextv.pro, so it stays in sync with the website.
 
 ## Releases
 

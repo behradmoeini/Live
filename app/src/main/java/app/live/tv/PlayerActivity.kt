@@ -183,6 +183,8 @@ class PlayerActivity : Activity() {
         if (!url.contains(".m3u8")) {
             startActivity(android.content.Intent(this, WebPlayerActivity::class.java).apply {
                 putExtra("url", url)
+                putExtra(WebPlayerActivity.EXTRA_NAME, ch.name)
+                putExtra(WebPlayerActivity.EXTRA_ABOUT, ch.about)
             })
             finish()
             return

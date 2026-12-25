@@ -9,23 +9,42 @@ import java.io.File
 
 class LiveTest {
     @Test
-    fun `channels are complete and have different ids`() {
-        val groups = JSONObject(File("src/main/assets/channels.json").readText()).getJSONArray("groups")
+    fun `bundled livextv api snapshot parses into channels`() {
+        val json = File("src/main/assets/channels.json").readText()
+        val groups = Channels.parseApi(json)
+        assertTrue("expected LiveXTV stream groups", groups.isNotEmpty())
         val ids = mutableListOf<String>()
-        for (g in 0 until groups.length()) {
-            val list = groups.getJSONObject(g).getJSONArray("channels")
-            for (i in 0 until list.length()) {
-                val ch = list.getJSONObject(i)
-                ids += ch.getString("id")
-                assertTrue(ch.getString("name").isNotBlank() && ch.getString("about").isNotBlank())
-                assertTrue(ch.getString("color").matches(Regex("#[0-9A-F]{6}")))
-                val urls = ch.getJSONArray("urls")
-                assertTrue(urls.length() > 0)
-                for (u in 0 until urls.length()) assertTrue(urls.getString(u).startsWith("https://"))
+        for (g in groups) {
+            assertTrue(g.name.isNotBlank())
+            assertTrue(g.channels.isNotEmpty())
+            for (ch in g.channels) {
+                ids += ch.id
+                assertTrue(ch.name.isNotBlank())
+                assertTrue(ch.about.isNotBlank())
+                assertTrue(ch.urls.isNotEmpty())
+                assertTrue(ch.urls.all { it.startsWith("https://") })
+                assertTrue(ch.id.none { it == ',' }) // saved in a list with commas
             }
         }
         assertEquals(ids.size, ids.toSet().size)
-        assertTrue(ids.none { it.contains(',') }) // saved in a list with commas
+    }
+
+    @Test
+    fun `api parser reads iframe and substreams`() {
+        val json = """
+            {"success":true,"streams":[{"category":"Football","streams":[
+              {"id":1,"name":"Match A","tag":"UEFA","always_live":0,"starts_at":0,"ends_at":0,
+               "poster":"https://img.test/a.jpg","iframe":"https://streamer.st/embed/a",
+               "substreams":[{"iframe":"https://streamer.st/embed/a_540p"}],"colors":["#112233"]}
+            ]}]}
+        """.trimIndent()
+        val groups = Channels.parseApi(json)
+        assertEquals(1, groups.size)
+        val ch = groups[0].channels[0]
+        assertEquals("ppv-1", ch.id)
+        assertEquals("Match A", ch.name)
+        assertEquals(listOf("https://streamer.st/embed/a", "https://streamer.st/embed/a_540p"), ch.urls)
+        assertEquals("https://img.test/a.jpg", ch.poster)
     }
 
     @Test

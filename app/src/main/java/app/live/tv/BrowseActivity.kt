@@ -70,6 +70,15 @@ class BrowseActivity : Activity() {
         refresh()
         Thumbs.renew(this)
         Updater.check(this)
+        // Pull the latest streams from LiveXTV in the background (same source as livextv.pro).
+        Thread {
+            val changed = Channels.refresh(this)
+            if (changed) runOnUiThread {
+                Channels.invalidate()
+                refresh()
+                Thumbs.renew(this)
+            }
+        }.start()
     }
 
     override fun onPause() {
