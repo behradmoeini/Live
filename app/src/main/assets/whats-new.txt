@@ -1,4 +1,3 @@
 # What people read before and after an update. One to five short, plain lines. Rewrite for every update.
-Shows the live streams from LiveXTV, updated automatically
-Browse by sport and pick a game to watch
-Small bug fixes
+Fixed a problem where some LiveXTV streams showed a black screen
+Streams should start playing more reliably
