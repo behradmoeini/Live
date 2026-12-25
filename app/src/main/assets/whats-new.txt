@@ -1,6 +1,3 @@
-# What people read before and after an update. One to five short, plain lines. Rewrite for every update.
-Live is rebuilt from the ground up, for both TV and phone
-Free channels for sport, news and culture, straight from the broadcasters
-Change channel with Up and Down on the remote, or by swiping
-See a recent picture of each channel, and keep your favourites at the top
-The app now tells you when a new version is ready and installs it for you
+- LiveXTV embed channels now open in a built-in WebView player
+- New channels can be added without rebuilding the player
+- Fixed playback for non-HLS stream sources
