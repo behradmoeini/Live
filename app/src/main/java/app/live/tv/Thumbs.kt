@@ -40,11 +40,18 @@ object Thumbs {
 
     private fun file(c: Context, id: String) = File(File(c.cacheDir, "thumbs").apply { mkdirs() }, "$id.jpg")
 
+    private fun prefs(c: Context) = c.getSharedPreferences("settings", Context.MODE_PRIVATE)
+    fun isOn(c: Context) = prefs(c).getBoolean("pictures", true)
+
+    /** Off: no picture is fetched or shown, the channels keep their coloured tiles. */
+    fun setOn(c: Context, on: Boolean) = prefs(c).edit().putBoolean("pictures", on).apply()
+
     /** Shows the picture there is on [tile], and each newer one as it comes. */
     fun show(tile: FrameLayout, ch: Channel) {
         val of = tiles.getOrPut(ch.id) { mutableListOf() }
         of.removeAll { it.get() == null }
         of.add(WeakReference(tile))
+        if (!isOn(tile.context)) return
         val bmp = memory[ch.id] ?: file(tile.context, ch.id).takeIf { it.exists() }
             ?.let { BitmapFactory.decodeFile(it.path) }?.also { memory[ch.id] = it }
         if (bmp != null) put(tile, bmp, false)
@@ -63,6 +70,7 @@ object Thumbs {
     fun renew(c: Context) {
         val app = c.applicationContext
         pause()
+        if (!isOn(c)) return
         val now = System.currentTimeMillis()
         jobs = Channels.all(c).filter {
             now - file(app, it.id).lastModified() > FRESH_MS && now - (tried[it.id] ?: 0) > RETRY_MS

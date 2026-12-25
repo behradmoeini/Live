@@ -23,6 +23,7 @@ class BrowseActivity : Activity() {
     private lateinit var rows: LinearLayout
     private var pad = 0
     private var cardW = 0
+    private var pictures = true
     private var shown: List<Group> = emptyList()
 
     override fun onCreate(b: Bundle?) {
@@ -41,6 +42,8 @@ class BrowseActivity : Activity() {
                 LinearLayout.LayoutParams(Ui.dp(context, 10), Ui.dp(context, 10)).apply { leftMargin = Ui.dp(context, 8) })
             addView(View(context), LinearLayout.LayoutParams(0, 1, 1f))
             addView(Ui.label(context, "v${BuildConfig.VERSION_NAME}", 13, Ui.DIM))
+            addView(Ui.pill(context, "Settings").apply { setOnClickListener { openSettings() } },
+                LinearLayout.LayoutParams(-2, -2).apply { leftMargin = Ui.dp(context, 16) })
             addView(TextClock(context).apply {
                 setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 18f)
                 setTextColor(Ui.TEXT)
@@ -84,7 +87,10 @@ class BrowseActivity : Activity() {
             Group("Favourites", Channels.favourites(this)),
             Group("Recently watched", Channels.recent(this))
         ).filter { it.channels.isNotEmpty() } + Channels.groups(this)
-        if (now.map { g -> g.name to g.channels } == shown.map { g -> g.name to g.channels }) return
+        val same = now.map { g -> g.name to g.channels } == shown.map { g -> g.name to g.channels }
+        if (same && pictures == Thumbs.isOn(this)) return
+        pictures = Thumbs.isOn(this)
+        val first = shown.isEmpty()
         shown = now
         // Rebuilt rows lose the focus: put it back on the channel that had it, in the same row if it can be
         val had = currentFocus?.tag as? Pair<*, *>
@@ -92,7 +98,8 @@ class BrowseActivity : Activity() {
         now.forEach { rows.addView(row(it)) }
         rows.post {
             val target = had?.let { rows.findViewWithTag<View>(it) ?: cardOf((it.second as String)) } ?: cardOf(null)
-            target?.requestFocus()
+            // Coming back from Settings, the focus is on its button and stays there
+            if (first || currentFocus == null || currentFocus?.tag is Pair<*, *>) target?.requestFocus()
         }
     }
 
@@ -182,8 +189,14 @@ class BrowseActivity : Activity() {
         refresh()
     }
 
+    private fun openSettings() = startActivity(Intent(this, SettingsActivity::class.java))
+
     /** Left and Right stay in their row: at its ends they do nothing. */
     override fun dispatchKeyEvent(e: KeyEvent): Boolean {
+        if (e.keyCode == KeyEvent.KEYCODE_MENU) {
+            if (e.action == KeyEvent.ACTION_UP) openSettings()
+            return true
+        }
         val dir = when (e.keyCode) {
             KeyEvent.KEYCODE_DPAD_LEFT -> View.FOCUS_LEFT
             KeyEvent.KEYCODE_DPAD_RIGHT -> View.FOCUS_RIGHT

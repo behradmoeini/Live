@@ -1,3 +1,5 @@
-- LiveXTV embed channels now open in a built-in WebView player
-- New channels can be added without rebuilding the player
-- Fixed playback for non-HLS stream sources
+# What people read before and after an update. One to five short, plain lines. Rewrite for every update.
+New Settings page: open it from the button at the top
+Check for updates yourself, whenever you like
+See again what the last update brought
+Turn channel pictures off to use less data, or clear what you watched

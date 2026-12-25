@@ -59,6 +59,40 @@ object Updater {
         }
     }
 
+    /** Asked for in Settings: always looks, and [say]s how it goes. */
+    fun checkNow(a: Activity, say: (String) -> Unit) {
+        val version = "version ${BuildConfig.VERSION_NAME}"
+        if (BuildConfig.BUILD == 0 || BuildConfig.UPDATE_TOKEN.isEmpty()) {
+            say("This copy ($version) can't update itself")
+            return
+        }
+        if (busy) return
+        busy = true
+        lastCheck = System.currentTimeMillis()
+        say("Looking for a new version…")
+        thread {
+            val result = runCatching { newerRelease() }
+            main.post {
+                busy = false
+                if (gone(a)) return@post
+                val error = result.exceptionOrNull()
+                val release = result.getOrNull()
+                when {
+                    error is TokenRefused -> say("Can't look for updates: ${error.message}")
+                    error != null -> {
+                        Log.i(TAG, "update check failed: $error")
+                        say("Couldn't look for updates. Check the internet and try again.")
+                    }
+                    release == null -> say("You have the newest version (${BuildConfig.VERSION_NAME})")
+                    else -> {
+                        say("Version ${release.name} is ready")
+                        ask(a, release)
+                    }
+                }
+            }
+        }
+    }
+
     private fun newerRelease(): Release? {
         val c = open("${BuildConfig.UPDATE_API}/releases/latest", "application/vnd.github+json")
         val json = try {
@@ -179,7 +213,7 @@ object Updater {
                 apk.inputStream().use { it.copyTo(out) }
                 s.fsync(out)
             }
-            val back = Intent(a, BrowseActivity::class.java).setAction(STATUS)
+            val back = Intent(a, a.javaClass).setAction(STATUS)
             val flags = PendingIntent.FLAG_UPDATE_CURRENT or
                 if (Build.VERSION.SDK_INT >= 31) PendingIntent.FLAG_MUTABLE else 0
             s.commit(PendingIntent.getActivity(a, id, back, flags).intentSender)
@@ -192,7 +226,7 @@ object Updater {
         val status = i.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)
         Log.i(TAG, "installer status $status ${i.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE)}")
         if (status == PackageInstaller.STATUS_PENDING_USER_ACTION) {
-            // BrowseActivity is open to other apps, so only pass on the system's own confirmation
+            // The main screen is open to other apps, so only pass on the system's own confirmation
             @Suppress("DEPRECATION")
             val confirm = i.getParcelableExtra<Intent>(Intent.EXTRA_INTENT) ?: return
             val target = confirm.resolveActivityInfo(a.packageManager, 0)?.applicationInfo ?: return
@@ -212,7 +246,10 @@ object Updater {
         val seen = prefs.getInt("seen", -1)
         prefs.edit().putInt("seen", BuildConfig.VERSION_CODE).apply()
         val updated = if (seen >= 0) seen < BuildConfig.VERSION_CODE else info.lastUpdateTime > info.firstInstallTime
-        if (!updated) return
+        if (updated) showNews(a)
+    }
+
+    fun showNews(a: Activity) {
         val lines = a.assets.open("whats-new.txt").bufferedReader().readLines()
             .map { it.trim() }.filter { it.isNotEmpty() && !it.startsWith("#") }
         Ui.choose(a, "What's new", Ui.bullets(a, lines), listOf("OK")) {}

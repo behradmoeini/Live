@@ -45,6 +45,8 @@ object Channels {
     fun watched(c: Context, ch: Channel) =
         save(c, "recent", (listOf(ch.id) + (ids(c, "recent") - ch.id)).take(RECENT_MAX))
 
+    fun clearRecent(c: Context) = save(c, "recent", emptyList())
+
     private fun saved(c: Context, key: String): List<Channel> {
         val byId = all(c).associateBy { it.id }
         return ids(c, key).mapNotNull { byId[it] }

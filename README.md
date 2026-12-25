@@ -10,6 +10,7 @@ The source and the built APKs stay in this repository.
 | `app/src/main/assets/channels.json` | The channels: name, colour, stream addresses (the first, then spares) |
 | `BrowseActivity.kt` | Rows of channels: favourites, last watched, then the groups. Hold OK (or press long) for a favourite |
 | `PlayerActivity.kt` | The player (Media3): Up/Down or a swipe changes the channel, Left opens the list; spare streams, retries, sleep timer, picture-in-picture |
+| `SettingsActivity.kt` | Settings: check for updates, what's new, pictures on/off, clear recently watched |
 | `Thumbs.kt` | A recent picture of each channel, one frame of its own stream |
 | `Updater.kt` | Self-update from this repository's releases, and "What's new" once after an update |
 | `Ui.kt` | The look, shared with Hengam and Watch |
